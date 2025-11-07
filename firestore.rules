@@ -1,0 +1,18 @@
+// Basic Firestore Security Rules (adjust for production)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+
+    match /players/{playerId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+    match /transactions/{id} {
+      allow read, write: if isSignedIn();
+    }
+    match /sales/{sid} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}
